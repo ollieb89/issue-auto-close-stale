@@ -1,0 +1,19 @@
+name: 'Issue Auto-Close Stale'
+description: 'Automatically close stale issues after a period of inactivity'
+author: 'ollieb89'
+inputs:
+  github-token:
+    description: 'GitHub token'
+    required: true
+  stale-days:
+    description: 'Number of days before an issue is considered stale'
+    default: '30'
+  stale-label:
+    description: 'Label to apply to stale issues'
+    default: 'stale'
+  close-message:
+    description: 'Message to post when closing a stale issue'
+    default: 'This issue has been automatically closed because it has not had recent activity. Thank you for your contributions.'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
